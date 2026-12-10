@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Dashboard</title>
+<style>
+  body { font-family: Arial; background: #f4f5f7; padding: 16px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .card { background: white; padding: 16px; border-radius: 10px; transition: transform .2s; }
+  .card:hover { transform: translateY(-4px); }        /* hover effect */
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; margin: 20px 0; }
+  .bar { flex: 1; background: #0f766e; transition: height 1s; }
+  .bar.best { background: #b45309; }                  /* highlight */
+  .bar:hover { opacity: .7; }
+  .track { background: #ddd; border-radius: 10px; }
+  .fill { background: #1d4ed8; height: 14px; border-radius: 10px; width: 0; transition: width 1s; }
+</style>
+</head>
+<body>
+  <h1>Sales Dashboard</h1>
+
+  <div class="cards">
+    <div class="card" title="Total sales this year">Revenue<br><b>$749k</b></div>
+    <div class="card" title="Number of orders">Orders<br><b>10,560</b></div>
+  </div>
+
+  <div class="bars" id="bars"></div>
+
+  <p>Target progress: 78%</p>
+  <div class="track" title="78% of target reached"><div class="fill" id="fill"></div></div>
+
+<script>
+  const data = [42, 45, 51, 48, 56, 61, 58, 66, 72, 69, 84, 97];
+  const max = Math.max(...data);
+  const bars = document.getElementById('bars');
+
+  data.forEach(v => {
+    const b = document.createElement('div');
+    b.className = 'bar' + (v === max ? ' best' : '');
+    b.title = '$' + v + 'k';                 // tooltip
+    b.style.height = '0';
+    bars.appendChild(b);
+    setTimeout(() => b.style.height = (v / max * 100) + '%', 100);  // animation
+  });
+
+  setTimeout(() => document.getElementById('fill').style.width = '78%', 100);
+</script>
+</body>
+</html>
